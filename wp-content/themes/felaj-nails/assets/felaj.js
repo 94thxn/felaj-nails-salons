@@ -103,6 +103,11 @@ if (booking) {
   const field = booking.elements;
   let at = 0;
   let sent = false;
+  const totalLine = booking.querySelector('.felaj-total');
+
+  // A service tapped on the price list arrives already ticked.
+  const wanted = location.hash.startsWith('#pick-') ? location.hash.slice(6) : '';
+  booking.querySelectorAll('input[name="service"]').forEach((i) => { if (i.dataset.slug === wanted) i.checked = true; });
 
   // The salon's clock, wherever the visitor happens to be.
   const nairobi = () => {
@@ -146,7 +151,10 @@ if (booking) {
     else hint.textContent = field.date.value < nairobi().date ? 'That date has passed.' : 'No more times today. Please pick another day.';
   };
 
-  const services = () => [...booking.querySelectorAll('input[name="service"]:checked')].map((i) => i.value);
+  const picked = () => [...booking.querySelectorAll('input[name="service"]:checked')];
+  const money = (n) => `KES ${n.toLocaleString('en-US')}`;
+  const total = () => money(picked().reduce((sum, i) => sum + Number(i.dataset.price), 0));
+  const services = () => picked().map((i) => `${i.value}: ${money(Number(i.dataset.price))}`);
   const phoneOk = (v) => /^(0[17]\d{8}|254[17]\d{8}|\+[1-9]\d{8,14})$/.test(v.replace(/[\s()-]/g, ''));
   const problem = (step) => {
     if (step === 0 && !services().length) return 'Please choose at least one service.';
@@ -162,7 +170,8 @@ if (booking) {
   const answers = () => ({
     client: field.client.value.trim(),
     phone: field.phone.value.trim(),
-    service: services().join(', '),
+    service: services().join('\n'),
+    total: total(),
     date: longDate(field.date.value),
     time: clock(Number(chosenTime())),
   });
@@ -177,13 +186,14 @@ if (booking) {
     back.hidden = step === 0 || step === 4;
     next.hidden = step >= 3;
     confirmLink.hidden = step !== 3;
+    totalLine.hidden = step !== 0;
     error.textContent = '';
     if (step === 1) drawTimes();
     if (step === 3) {
       const a = answers();
       booking.querySelectorAll('[data-show]').forEach((dd) => { dd.textContent = a[dd.dataset.show]; });
       const message = ['Hello Felaj Nails & Spa, I would like to book an appointment.', '',
-        `Name: ${a.client}`, `Phone: ${a.phone}`, `Service: ${a.service}`, `Date: ${a.date}`, `Time: ${a.time}`].join('\n');
+        `Name: ${a.client}`, `Phone: ${a.phone}`, 'Services:', ...services().map((s) => `- ${s}`), `Total: ${a.total}`, `Date: ${a.date}`, `Time: ${a.time}`].join('\n');
       booking.querySelectorAll('[data-wa]').forEach((link) => { link.href = `https://wa.me/${booking.dataset.whatsapp}?text=${encodeURIComponent(message)}`; });
     }
     if (record) history.pushState({ step }, '');
@@ -200,7 +210,9 @@ if (booking) {
   back.addEventListener('click', () => history.back());
   booking.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.go))));
   field.date.addEventListener('input', drawTimes);
-  booking.addEventListener('input', () => { error.textContent = ''; });
+  const addUp = () => { booking.querySelector('[data-total]').textContent = total(); };
+  booking.addEventListener('input', () => { error.textContent = ''; addUp(); });
+  addUp();
 
   // A real link, so phones and browsers open WhatsApp without blocking it.
   confirmLink.addEventListener('click', (e) => {
