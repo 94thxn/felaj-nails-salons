@@ -22,22 +22,6 @@ document.addEventListener('pointerdown', (e) => {
   }
 });
 
-// Sections and cards slide up as they come into view.
-if ('IntersectionObserver' in window) {
-  const watcher = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (!entry.isIntersecting) return;
-      setTimeout(() => entry.target.classList.remove('is-waiting'), i * 120);
-      watcher.unobserve(entry.target);
-    });
-  });
-  document.querySelectorAll('[data-reveal]').forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    el.classList.add('is-waiting');
-    watcher.observe(el);
-  });
-}
-
 // Keep the copyright year current on the published (static) copy.
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
@@ -225,4 +209,56 @@ if (booking) {
   // The phone's Back button goes back one step, not off the page.
   history.replaceState({ step: 0 }, '');
   addEventListener('popstate', (e) => show(reach(Math.min(e.state?.step ?? 0, sent ? 4 : 3)), false));
+}
+
+// Movement: left out for visitors who ask their device to reduce motion.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Content rises into view when you arrive on a page and as you scroll down it.
+if (!calm && 'IntersectionObserver' in window) {
+  const parts = '.felaj-banner-icon, .felaj-hero .felaj-split > div > *, .felaj-logo-big, main section > .felaj-kicker, main section > h2, main section > p, '
+    + '.felaj-split > div > *, .felaj-actions > *, .felaj-card, .felaj-menu-group, .felaj-menu-group li, .felaj-gallery figure.wp-block-image, .felaj-map, '
+    + '.felaj-social li, .felaj-steps li, .felaj-panel, .felaj-group, .felaj-text > *, .felaj-foot-grid > *, .felaj-legal-bar p, .felaj-legal-bar a';
+  const watcher = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      e.target.style.setProperty('--i', Math.min(i, 9));
+      e.target.classList.add('rv-in');
+      watcher.unobserve(e.target);
+    });
+  });
+  document.querySelectorAll(parts).forEach((el) => {
+    // Inside the booking form only the panel and whole service groups move, not every row.
+    if (el.closest('#felaj-booking') && !el.matches('.felaj-panel, .felaj-group')) return;
+    el.classList.add('rv');
+    watcher.observe(el);
+  });
+}
+
+// A thin line at the top that fills as you scroll.
+const line = document.createElement('div');
+line.className = 'felaj-progress';
+line.setAttribute('aria-hidden', 'true');
+document.body.appendChild(line);
+const track = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  line.style.scale = `${max > 0 ? Math.min(scrollY / max, 1) : 0} 1`;
+};
+addEventListener('scroll', track, { passive: true });
+track();
+
+// Little stars drifting behind the page titles and the top of the home page.
+if (!calm) {
+  document.querySelectorAll('.felaj-banner, .felaj-hero').forEach((box) => {
+    for (let i = 0; i < 12; i++) {
+      const star = document.createElement('i');
+      star.className = 'felaj-twinkle';
+      star.setAttribute('aria-hidden', 'true');
+      // Down the two sides only, so no star sits behind the words.
+      star.style.left = `${i % 2 ? 2 + ((i * 3) % 14) : 82 + ((i * 5) % 14)}%`;
+      star.style.top = `${((i * 37) % 80) + 6}%`;
+      star.style.width = star.style.height = `${8 + (i % 3) * 4}px`;
+      star.style.animationDelay = `${-(i % 5) * 0.8}s`;
+      box.appendChild(star);
+    }
+  });
 }

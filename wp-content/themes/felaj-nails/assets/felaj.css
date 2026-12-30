@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--f-rose);outline-off
 
 /* ---------- Page title band ---------- */
 .inner-banner-thumb.felaj-banner{min-height:0;padding:22px 18px;text-align:center;background:linear-gradient(120deg,#f3c3ab,var(--f-peach) 55%,#cb977f)}
-.inner-banner-thumb.felaj-banner h1{position:static!important;width:auto;margin:0!important;padding:0!important;text-align:center!important;font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--f-black);animation:felaj-rise .8s var(--f-spring) both}
+.inner-banner-thumb.felaj-banner h1{position:static!important;width:auto;margin:0!important;padding:0!important;text-align:center!important;font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--f-black)}
 @keyframes felaj-rise{from{opacity:0;translate:0 24px}}
 
 /* ---------- Page sections ---------- */
@@ -103,14 +103,12 @@ main section{padding-block:38px}
 .felaj-follow .felaj-social a:hover{color:var(--f-peach)}
 .felaj-soon{padding-block:40px;max-width:720px}
 .felaj-hero{background:linear-gradient(105deg,var(--f-cream) 62%,var(--f-peach) 62%)}
-.felaj-hero h1{font-size:clamp(2rem,4.4vw,3rem);margin:0 0 8px;color:var(--f-black);text-wrap:balance;animation:felaj-rise .9s var(--f-spring) both}
+.felaj-hero h1{font-size:clamp(2rem,4.4vw,3rem);margin:0 0 8px;color:var(--f-black);text-wrap:balance}
 .felaj-hero section{padding-block:46px}
 .felaj-text{max-width:800px;padding-block:28px}
 .felaj-text h2{font-size:1.18rem;margin:20px 0 6px}
 .felaj-text a{color:var(--f-rose);text-decoration:underline}
 
-[data-reveal].is-waiting{opacity:0;translate:0 30px}
-[data-reveal]{transition:opacity .8s var(--f-ease),translate .8s var(--f-ease),transform .5s var(--f-spring),box-shadow .35s}
 
 /* ---------- Footer ---------- */
 #footer.felaj-footer{background:var(--f-cream);border-top:3px solid var(--f-peach)}
@@ -132,10 +130,7 @@ main section{padding-block:38px}
 
 /* ---------- Gallery: columns that keep every photo whole, so no nail is cut off ---------- */
 .felaj-gallery .wp-block-gallery.has-nested-images{display:block;columns:5;column-gap:12px;margin:18px 0 8px}
-.felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){display:block;width:100%!important;margin:0 0 12px!important;position:relative;overflow:hidden;border-radius:14px;break-inside:avoid;background:var(--f-cream);box-shadow:0 6px 16px rgba(80,35,20,.1);transition:transform .5s var(--f-spring),box-shadow .35s;animation:felaj-rise .8s var(--f-spring) both}
-.felaj-gallery figure.wp-block-image:nth-child(4n+2){animation-delay:.08s!important}
-.felaj-gallery figure.wp-block-image:nth-child(4n+3){animation-delay:.16s!important}
-.felaj-gallery figure.wp-block-image:nth-child(4n+4){animation-delay:.24s!important}
+.felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){display:block;width:100%!important;margin:0 0 12px!important;position:relative;overflow:hidden;border-radius:14px;break-inside:avoid;background:var(--f-cream);box-shadow:0 6px 16px rgba(80,35,20,.1);transition:transform .5s var(--f-spring),box-shadow .35s}
 .felaj-gallery figure a{display:block;cursor:zoom-in}
 .felaj-gallery .wp-block-gallery figure.wp-block-image img{display:block;width:100%!important;height:auto!important;flex:none;transition:transform .8s var(--f-ease),filter .35s}
 .felaj-gallery figure a::after{content:"+";position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--f-peach);color:var(--f-black);font-size:22px;line-height:1;opacity:0;scale:.4;rotate:-90deg;transition:opacity .3s,scale .45s var(--f-spring),rotate .45s var(--f-spring)}
@@ -242,7 +237,6 @@ body:has(.felaj-viewer[open]){overflow:hidden}
   .felaj-split{grid-template-columns:1fr;gap:18px;text-align:center}
   .felaj-split .felaj-actions{justify-content:center}
   .felaj-logo-big img{width:min(200px,60%)}
-  .felaj-hero{background:linear-gradient(var(--f-cream) 68%,var(--f-peach) 68%)}
   .felaj-hero section{padding-block:26px}
   .felaj-cards{grid-template-columns:1fr;gap:12px}
   main section{padding-block:28px}
@@ -333,3 +327,73 @@ body.wp-custom-logo .header .logo,body .header .logo{padding:0!important}
 @media (max-width:640px){.felaj-review>div:first-child{grid-template-columns:1fr auto}.felaj-review>div:first-child dd[data-show]{grid-row:2;grid-column:1/-1}.felaj-review>div:first-child dd:last-child{grid-row:1;grid-column:2}}
 /* Phones: the corner icon sat over the prices, and Services already has a labelled WhatsApp button */
 @media (max-width:700px){main:has(.felaj-menu)~.felaj-wa{display:none}}
+
+/* ---------- Space before the footer: it starts below the first screen ---------- */
+main,main.felaj-text,main.felaj-book{box-sizing:border-box;padding-bottom:72px}
+body:not(.home) main{min-height:calc(100svh - 150px)}
+.felaj-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;min-height:calc(100svh - 74px)}
+.home main{padding-bottom:56px}
+
+/* ---------- Moving from page to page (browsers without this simply load the next page) ---------- */
+@view-transition{navigation:auto}
+.header{view-transition-name:felaj-header}
+::view-transition-old(root){animation:felaj-leave .2s ease both}
+::view-transition-new(root){animation:felaj-arrive .45s var(--f-ease) both}
+@keyframes felaj-leave{to{opacity:0;translate:0 -14px}}
+@keyframes felaj-arrive{from{opacity:0;translate:0 22px}}
+
+/* ---------- Content appearing as you arrive and scroll ---------- */
+.rv{opacity:0}
+.rv.rv-in{opacity:1;animation:felaj-reveal .7s var(--f-ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes felaj-reveal{from{opacity:0;translate:0 30px;scale:.95}}
+
+/* ---------- Extra effects ---------- */
+.felaj-progress{position:fixed;top:0;left:0;z-index:70;width:100%;height:3px;pointer-events:none;transform-origin:left;scale:0 1;background:linear-gradient(90deg,var(--f-rose),var(--f-peach),#f3c3ab)}
+.inner-banner-thumb.felaj-banner{position:relative;isolation:isolate;overflow:hidden;background-size:220% 100%;animation:felaj-flow 8s ease-in-out infinite alternate}
+@keyframes felaj-flow{to{background-position:100% 0}}
+.felaj-banner-icon{display:inline-grid;place-items:center;width:40px;height:40px;margin-bottom:6px;border-radius:50%;background:rgba(255,255,255,.82);color:var(--f-rose-deep);font-size:1.15rem}
+.felaj-banner-icon svg,.felaj-kicker .felaj-ico,.felaj-menu-group h3 .felaj-ico,.felaj-card .felaj-badge .felaj-ico{animation:felaj-bob 3s ease-in-out infinite}
+@keyframes felaj-bob{50%{translate:0 -3px;rotate:-8deg}}
+.felaj-twinkle{position:absolute;z-index:-1;display:block;pointer-events:none;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:felaj-twinkle 4s ease-in-out infinite}
+.felaj-hero .felaj-twinkle{background:var(--f-peach)}
+@keyframes felaj-twinkle{0%,100%{opacity:.15;scale:.5;translate:0 0}50%{opacity:.95;scale:1;translate:0 -10px;rotate:90deg}}
+.felaj-hero .felaj-logo-big{position:relative;isolation:isolate}
+.felaj-hero .felaj-logo-big::after{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:370px;height:370px;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9) 36%,transparent 68%);animation:felaj-pulse 3.6s ease-in-out infinite}
+@keyframes felaj-pulse{50%{scale:1.14;opacity:.55}}
+.header .skt-header-book-btn a::after,.felaj-hero .felaj-btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);translate:-120% 0;animation:felaj-shine 4.5s ease-in-out infinite}
+@keyframes felaj-shine{0%,70%{translate:-120% 0}100%{translate:120% 0}}
+main section h2::after{content:"";display:block;width:48px;height:3px;margin-top:8px;border-radius:3px;background:var(--f-peach);transform-origin:left}
+main section.felaj-centre h2::after{margin-inline:auto;transform-origin:center}
+h2.rv.rv-in::after{animation:felaj-draw .8s .35s var(--f-ease) backwards}
+@keyframes felaj-draw{from{scale:0 1}}
+
+/* ---------- Icons ---------- */
+.felaj-kicker a{color:inherit}
+.felaj-footer h5{display:flex;align-items:center;gap:8px}
+.felaj-footer h5 .felaj-ico{color:var(--f-rose)}
+.felaj-link{display:flex;align-items:center;gap:8px}
+.felaj-link::before{display:none}
+.felaj-link .felaj-ico{width:1.05em;height:1.05em;color:var(--f-rose);transition:rotate .35s var(--f-spring),scale .35s var(--f-spring)}
+.felaj-link:hover .felaj-ico{rotate:-12deg;scale:1.25}
+.felaj-legal-bar a{display:inline-flex;align-items:center;gap:6px}
+.felaj-menu-group li a span{flex:1}
+.felaj-menu-group li a .felaj-ico{width:1em;height:1em;color:var(--f-peach);transition:translate .35s var(--f-spring),scale .35s var(--f-spring)}
+.felaj-menu-group li a:hover .felaj-ico{translate:5px 0;scale:1.35}
+.felaj-steps li span .felaj-ico{width:16px;height:16px}
+.felaj-steps li[aria-current] span{animation:felaj-beat 1.8s ease-in-out infinite}
+@keyframes felaj-beat{50%{box-shadow:0 0 0 7px rgba(225,151,118,.3)}}
+.felaj-text h2{display:flex;align-items:center;gap:8px}
+.felaj-text h2::before{content:"";flex:none;width:12px;height:12px;background:var(--f-peach);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+@media (max-width:860px){
+  main,main.felaj-text,main.felaj-book,.home main{padding-bottom:48px}
+  .felaj-split h2::after{margin-inline:auto;transform-origin:center}
+  .felaj-hero{background:var(--f-cream);min-height:calc(100svh - 94px)}
+  .felaj-hero .felaj-logo-big::before{content:"";position:absolute;z-index:-2;top:50%;left:50%;width:100vw;height:100vh;translate:-50% 0;background:var(--f-peach)}
+  .felaj-hero .felaj-logo-big::after{width:260px;height:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .rv{opacity:1}
+  .felaj-progress,.felaj-twinkle{display:none}
+}
