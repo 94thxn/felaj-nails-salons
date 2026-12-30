@@ -1,48 +1,53 @@
-/* Felaj Nails & Spa: the theme's black and peach, with a rose-gold touch from the logo */
-:root{--f-black:#0f0f0f;--f-peach:#e19776;--f-rose:#b96f52;--f-cream:#fef9f6;--f-ink:#2a2220;--f-soft:#665a56;
+/* Felaj Nails & Spa: the theme's peach, with a rose-gold touch from the logo */
+:root{--f-black:#0f0f0f;--f-peach:#e19776;--f-rose:#b96f52;--f-rose-deep:#9c5539;--f-cream:#fef9f6;--f-ink:#2a2220;--f-soft:#665a56;
   --f-spring:cubic-bezier(.34,1.56,.64,1);--f-ease:cubic-bezier(.22,1,.36,1)}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--f-ink);overflow-x:hidden}
+[hidden]{display:none!important}
 .felaj-ico{width:1.25em;height:1.25em;flex:none;vertical-align:middle}
-.felaj-wrap{width:min(1170px,100% - 36px);margin-inline:auto;box-sizing:border-box}
+.felaj-wrap{width:min(1120px,100% - 36px);margin-inline:auto;box-sizing:border-box}
 main h1,main h2,main h3,.felaj-footer h5{font-family:'Playfair Display',serif;line-height:1.2}
-main h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 14px;color:var(--f-black)}
-main h3{font-size:1.35rem;margin:0 0 10px;color:var(--f-black)}
-main p{font-size:1.05rem;line-height:1.75;color:var(--f-soft)}
+main h2{font-size:clamp(1.45rem,3vw,1.95rem);margin:0 0 8px;color:var(--f-black);text-wrap:balance}
+main h3{font-size:1.12rem;margin:0 0 6px;color:var(--f-black)}
+main p{font-size:.95rem;line-height:1.6;color:var(--f-soft);margin-bottom:6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--f-rose);outline-offset:3px}
 
-/* Header */
-.header{position:relative;z-index:50;overflow-x:clip;background:var(--f-black)}
-.header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1170px,100% - 32px);margin-inline:auto;padding:0;min-height:108px}
-.header .logo,body.wp-custom-logo .header .logo{float:none;padding:0;width:auto;margin:0;display:flex;align-items:center;align-self:center;height:auto}
-.felaj-brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Playfair Display',serif;font-size:1.45rem;white-space:nowrap}
-.felaj-brand:hover,.felaj-brand:focus{color:#fff}
-.felaj-brand img{width:68px;height:68px;border-radius:50%;transition:transform .7s var(--f-spring)}
+/* ---------- Header: logo, menu and Book button ---------- */
+.header{position:relative;z-index:50;overflow-x:clip;background:#fff;border-bottom:1px solid #f1e3dc;box-shadow:0 6px 18px rgba(80,35,20,.07)}
+.header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;box-sizing:border-box;width:min(1120px,100% - 28px);margin-inline:auto;padding:0;min-height:72px}
+.header .logo,body.wp-custom-logo .header .logo{order:1;float:none;display:flex;align-items:center;align-self:center;width:auto;height:auto;min-height:0!important;margin:0;padding:0}
+.felaj-brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.22rem;white-space:nowrap;color:var(--f-black)}
+.felaj-brand:hover,.felaj-brand:focus{color:var(--f-black)}
+.felaj-brand img{width:52px;height:52px;border-radius:50%;transition:transform .7s var(--f-spring)}
 .felaj-brand:hover img{transform:rotate(360deg) scale(1.08)}
-.felaj-brand em{color:var(--f-peach);font-style:italic}
-.header #navigation{float:none;margin:0;padding:0;width:auto}
-.header .main-navigation{float:none;margin:0;width:auto}
-.header .main-navigation ul.menu{display:flex;gap:4px;margin:0;padding:0;float:none;width:auto;background:none}
-.header .main-navigation ul.menu li{float:none;margin:0;padding:0;border:0;list-style:none}
-.header .main-navigation ul.menu li a{position:relative;display:flex;align-items:center;gap:7px;padding:12px 13px;color:#fff;font-size:15px;line-height:1;transition:color .25s,transform .4s var(--f-spring)}
-.header .main-navigation ul.menu li a::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;background:var(--f-peach);transform:scaleX(0);transition:transform .35s var(--f-ease)}
-.header .main-navigation ul.menu li a:hover,.header .main-navigation ul.menu li.current-menu-item a{color:var(--f-peach)}
+.header .logo .felaj-brand span{color:var(--f-black);text-align:left}
+.header .logo .felaj-brand span em{color:var(--f-rose-deep);font-style:italic}
+
+.header #navigation{order:2;float:none;width:auto;margin:0;padding:0}
+.header .main-navigation{float:none;width:auto;margin:0}
+.header .main-navigation button.menu-toggle{display:none!important}
+.header .main-navigation ul.menu{display:flex!important;flex-direction:row!important;gap:4px;float:none;width:auto;margin:0;padding:0;background:none}
+.header .main-navigation ul.menu li{float:none;width:auto!important;margin:0!important;padding:0!important;border:0!important;list-style:none}
+.header .main-navigation ul.menu li a{position:relative;display:flex!important;align-items:center;gap:6px;width:auto!important;padding:11px 11px!important;border:0;background:none;font-size:14.5px;line-height:1.2;white-space:nowrap;color:var(--f-ink);transition:color .25s,transform .4s var(--f-spring)}
+.header .main-navigation ul.menu li a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--f-rose-deep);transform:scaleX(0);transition:transform .35s var(--f-ease)}
+.header .main-navigation ul.menu li a:hover,.header .main-navigation ul.menu li.current-menu-item a{color:var(--f-rose-deep)}
 .header .main-navigation ul.menu li a:hover{transform:translateY(-3px)}
 .header .main-navigation ul.menu li a:hover::after,.header .main-navigation ul.menu li.current-menu-item a::after{transform:scaleX(1)}
 .header .main-navigation ul.menu li a:active{transform:scale(.92)}
 .header .main-navigation ul.menu li a .felaj-ico{transition:transform .5s var(--f-spring)}
 .header .main-navigation ul.menu li a:hover .felaj-ico{transform:rotate(-15deg) scale(1.3)}
-.header .main-navigation button.menu-toggle{display:none}
-.header .heder-rightside{float:none;position:relative;align-self:stretch;display:flex;align-items:center;margin:0;padding-left:36px}
-.header .heder-rightside::before{content:"";position:absolute;top:0;bottom:0;left:0;width:100vw;background:var(--f-peach)}
-.header .skt-header-book-btn{float:none;position:relative;margin:0}
-.header .skt-header-book-btn a{display:flex;align-items:center;gap:9px;margin:0;padding:13px 28px;background:#fff;color:var(--f-black);border-radius:99px;font-size:16px;white-space:nowrap}
 
-/* Buttons: lift, shine, wiggle on hover; squash, ripple and sparkles on press */
+.header .heder-rightside{order:3;float:none;display:flex;align-items:center;margin:0;padding:0}
+.header .skt-header-book-btn{float:none;position:relative;margin:0}
+.header .skt-header-book-btn a{display:flex;align-items:center;gap:8px;margin:0;padding:10px 20px;border-radius:99px;background:var(--f-peach);color:var(--f-black);font-size:14.5px;line-height:1.4;white-space:nowrap}
+.header .skt-header-book-btn a:hover,.header .skt-header-book-btn a:focus{background-color:var(--f-black)!important;color:#fff!important}
+
+/* ---------- Buttons: lift, shine, wiggle on hover; squash, ripple and sparkles on press ---------- */
 .felaj-btn,.header .skt-header-book-btn a{position:relative;overflow:hidden;cursor:pointer;transition:transform .45s var(--f-spring),box-shadow .3s,background-color .3s,color .3s}
-.felaj-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;background:var(--f-peach);color:var(--f-black);border:2px solid var(--f-peach);font-weight:600;font-size:1rem;line-height:1.3}
+.felaj-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;background:var(--f-peach);color:var(--f-black);border:2px solid var(--f-peach);font-weight:600;font-size:.93rem;line-height:1.3}
 .felaj-btn:hover,.felaj-btn:focus{color:#fff;background:var(--f-black);border-color:var(--f-black)}
 .felaj-btn-line{background:transparent;color:var(--f-black)}
-.felaj-btn-small{padding:10px 20px;font-size:.93rem}
+.felaj-btn-small{padding:8px 16px;font-size:.88rem}
 .felaj-btn::before,.header .skt-header-book-btn a::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .felaj-btn:hover::before,.header .skt-header-book-btn a:hover::before{transform:translateX(120%);transition:transform .7s var(--f-ease)}
 .felaj-btn:hover,.header .skt-header-book-btn a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 28px rgba(60,25,10,.28)}
@@ -53,140 +58,88 @@ main p{font-size:1.05rem;line-height:1.75;color:var(--f-soft)}
 @keyframes felaj-ripple{to{transform:scale(20);opacity:0}}
 .felaj-spark{position:fixed;width:12px;height:12px;pointer-events:none;z-index:99;background:var(--f-peach);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:felaj-spark .7s var(--f-ease) forwards}
 @keyframes felaj-spark{to{translate:var(--x) var(--y);scale:0;rotate:200deg}}
-a:focus-visible,button:focus-visible{outline:3px solid var(--f-rose);outline-offset:3px}
 
 /* Round social buttons */
-.felaj-social{display:flex;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.felaj-social{display:flex;gap:10px;margin:12px 0 0;padding:0;list-style:none}
 .felaj-social li{margin:0;padding:0;list-style:none}
-.felaj-social a{position:relative;overflow:hidden;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--f-peach);background:#fff;color:var(--f-black);font-size:1.1rem;transition:transform .5s var(--f-spring),background-color .3s,color .3s,box-shadow .3s}
+.felaj-social a{position:relative;overflow:hidden;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--f-peach);background:#fff;color:var(--f-black);font-size:1rem;transition:transform .5s var(--f-spring),background-color .3s,color .3s,box-shadow .3s}
 .felaj-social a:hover,.felaj-social a:focus{background:var(--f-black);border-color:var(--f-black);color:var(--f-peach);transform:translateY(-6px) scale(1.12);box-shadow:0 12px 24px rgba(60,25,10,.28)}
 .felaj-social a:hover .felaj-ico{animation:felaj-wiggle .7s ease}
 .felaj-social a:active{transform:scale(.9)}
 
-/* Page title band */
-.inner-banner-thumb.felaj-banner{min-height:0;padding:52px 18px;text-align:center;background:linear-gradient(120deg,#f3c3ab,var(--f-peach) 55%,#cb977f)}
-.felaj-banner h1{position:static;margin:0;font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3rem);color:var(--f-black);animation:felaj-rise .8s var(--f-spring) both}
+/* ---------- Page title band ---------- */
+.inner-banner-thumb.felaj-banner{min-height:0;padding:22px 18px;text-align:center;background:linear-gradient(120deg,#f3c3ab,var(--f-peach) 55%,#cb977f)}
+.inner-banner-thumb.felaj-banner h1{position:static!important;width:auto;margin:0!important;padding:0!important;text-align:center!important;font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--f-black);animation:felaj-rise .8s var(--f-spring) both}
 @keyframes felaj-rise{from{opacity:0;translate:0 24px}}
 
-/* Page sections */
-main section{padding-block:64px}
-.felaj-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+/* ---------- Page sections ---------- */
+main section{padding-block:38px}
+.felaj-split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .felaj-logo-big{text-align:center}
-.felaj-logo-big img{width:min(380px,100%);height:auto;border-radius:50%;box-shadow:0 26px 60px rgba(80,35,20,.22);animation:felaj-float 6s ease-in-out infinite}
-@keyframes felaj-float{50%{translate:0 -12px}}
-.felaj-kicker{margin:0 0 8px;color:var(--f-rose)!important;font-weight:600}
-.felaj-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.felaj-logo-big img{width:min(270px,100%);height:auto;border-radius:50%;box-shadow:0 20px 44px rgba(80,35,20,.2);animation:felaj-float 6s ease-in-out infinite}
+@keyframes felaj-float{50%{translate:0 -10px}}
+.felaj-kicker{margin:0 0 4px;color:var(--f-rose)!important;font-weight:600}
+.felaj-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .felaj-centre{text-align:center}
 .felaj-centre .felaj-actions,.felaj-centre .felaj-social{justify-content:center}
 .felaj-band{background:var(--f-cream)}
-.felaj-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.felaj-card{position:relative;overflow:hidden;background:#fff;border:1px solid #f1e3dc;border-radius:22px;padding:34px 26px;text-align:center;transition:transform .5s var(--f-spring),box-shadow .35s}
+.felaj-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.felaj-card{position:relative;overflow:hidden;background:#fff;border:1px solid #f1e3dc;border-radius:18px;padding:22px 18px;text-align:center;transition:transform .5s var(--f-spring),box-shadow .35s}
 .felaj-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--f-peach);transform:scaleX(0);transition:transform .45s var(--f-ease)}
-.felaj-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(80,35,20,.14)}
+.felaj-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(80,35,20,.14)}
 .felaj-card:hover::before{transform:scaleX(1)}
-.felaj-badge{display:inline-grid;place-items:center;width:68px;height:68px;margin-bottom:16px;border-radius:50%;background:var(--f-cream);border:2px solid var(--f-peach);color:var(--f-rose);font-size:1.5rem;transition:transform .7s var(--f-spring),background-color .3s,color .3s}
+.felaj-badge{display:inline-grid;place-items:center;width:50px;height:50px;margin-bottom:10px;border-radius:50%;background:var(--f-cream);border:2px solid var(--f-peach);color:var(--f-rose);font-size:1.15rem;transition:transform .7s var(--f-spring),background-color .3s,color .3s}
 .felaj-card:hover .felaj-badge{background:var(--f-peach);color:var(--f-black);transform:rotate(360deg)}
-.felaj-phone{display:flex;justify-content:center;align-items:center;gap:9px;padding:7px 0;color:var(--f-ink);font-weight:600;transition:color .25s,transform .4s var(--f-spring)}
+.felaj-phone{display:flex;justify-content:center;align-items:center;gap:8px;padding:5px 0;color:var(--f-ink);font-weight:600;transition:color .25s,transform .4s var(--f-spring)}
 .felaj-phone:hover{color:var(--f-rose);transform:scale(1.07)}
 .felaj-phone:hover .felaj-ico{animation:felaj-wiggle .7s ease}
 .felaj-hours{margin:0}
-.felaj-hours div{margin-bottom:12px}
+.felaj-hours div{margin-bottom:6px}
 .felaj-hours dt{font-weight:700;color:var(--f-ink)}
 .felaj-hours dd{margin:0;color:var(--f-soft)}
-.felaj-map{display:block;width:100%;height:440px;margin-top:22px;border:0;border-radius:24px;box-shadow:0 18px 44px rgba(80,35,20,.16)}
+.felaj-map{display:block;width:100%;height:310px;margin-top:14px;border:0;border-radius:18px;box-shadow:0 14px 34px rgba(80,35,20,.15)}
 .felaj-follow a{color:var(--f-rose);font-weight:600}
 .felaj-follow .felaj-social a{color:var(--f-black)}
 .felaj-follow .felaj-social a:hover{color:var(--f-peach)}
-.felaj-soon{padding-block:80px;max-width:720px}
+.felaj-soon{padding-block:40px;max-width:720px}
 .felaj-hero{background:linear-gradient(105deg,var(--f-cream) 62%,var(--f-peach) 62%)}
-.felaj-hero h1{font-size:clamp(2.6rem,6vw,4.2rem);margin:0 0 14px;color:var(--f-black);animation:felaj-rise .9s var(--f-spring) both}
-.felaj-hero section{padding-block:90px}
-.felaj-text{max-width:820px;padding-block:52px}
-.felaj-text h2{font-size:1.4rem;margin:30px 0 8px}
+.felaj-hero h1{font-size:clamp(2rem,4.4vw,3rem);margin:0 0 8px;color:var(--f-black);text-wrap:balance;animation:felaj-rise .9s var(--f-spring) both}
+.felaj-hero section{padding-block:46px}
+.felaj-text{max-width:800px;padding-block:28px}
+.felaj-text h2{font-size:1.18rem;margin:20px 0 6px}
 .felaj-text a{color:var(--f-rose);text-decoration:underline}
 
 [data-reveal].is-waiting{opacity:0;translate:0 30px}
 [data-reveal]{transition:opacity .8s var(--f-ease),translate .8s var(--f-ease),transform .5s var(--f-spring),box-shadow .35s}
 
-/* Footer */
-#footer.felaj-footer{background:var(--f-cream);border-top:4px solid var(--f-peach)}
-.felaj-foot-grid{display:grid;grid-template-columns:1.4fr .8fr 1fr 1fr;gap:34px;padding-block:58px 44px}
-.felaj-footer h5{font-size:1.2rem;margin:0 0 16px;color:var(--f-black)}
+/* ---------- Footer ---------- */
+#footer.felaj-footer{background:var(--f-cream);border-top:3px solid var(--f-peach)}
+.felaj-foot-grid{display:grid;grid-template-columns:1.4fr .9fr 1fr 1fr;gap:22px;padding-block:30px 24px;font-size:.93rem}
+.felaj-footer h5{font-size:1.02rem;margin:0 0 8px;color:var(--f-black)}
 .felaj-footer p{color:var(--f-soft);margin:0}
-.felaj-foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--f-black)}
-.felaj-foot-brand img{width:84px;height:84px;border-radius:50%}
-.felaj-link{display:block;width:fit-content;padding:5px 0;color:var(--f-ink);transition:translate .35s var(--f-spring),color .25s}
+.felaj-foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--f-black)}
+.felaj-foot-brand img{width:54px;height:54px;border-radius:50%}
+.felaj-link{display:block;width:fit-content;padding:3px 0;color:var(--f-ink);transition:translate .35s var(--f-spring),color .25s}
 .felaj-link::before{content:"› ";color:var(--f-peach);font-weight:700}
 .felaj-link:hover{translate:8px 0;color:var(--f-rose)}
-.felaj-footer .felaj-phone{justify-content:flex-start}
-.felaj-legal-bar{background:var(--f-black);padding:22px 0}
-.felaj-legal-bar .felaj-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-.felaj-legal-bar p{color:#cfc6c2;font-size:.92rem}
-.felaj-legal-bar nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-.felaj-legal-bar a{color:var(--f-peach);font-size:.92rem;transition:color .25s}
+.felaj-footer .felaj-phone{justify-content:flex-start;padding:4px 0}
+.felaj-legal-bar{background:var(--f-black);padding:13px 0}
+.felaj-legal-bar .felaj-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.felaj-legal-bar p{margin:0;color:#cfc6c2;font-size:.84rem}
+.felaj-legal-bar nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.felaj-legal-bar a{color:var(--f-peach);font-size:.84rem;transition:color .25s}
 .felaj-legal-bar a:hover{color:#fff;text-decoration:underline}
 
-/* Tablets and phones */
-@media (max-width:1100px){
-  .felaj-brand{font-size:1.15rem}
-  .felaj-brand img{width:56px;height:56px}
-  .header .container{gap:12px;min-height:92px;position:static}
-  .header #navigation,.header .main-navigation{position:static}
-  .header .logo,body.wp-custom-logo .header .logo{margin-right:auto}
-  .header .main-navigation button.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:9px;margin:0;background:transparent;border:1px solid #444;border-radius:12px;cursor:pointer}
-  .header .main-navigation button.menu-toggle span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;margin:0;transition:transform .35s var(--f-spring),opacity .2s}
-  .header .main-navigation.toggled button.menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .header .main-navigation.toggled button.menu-toggle span:nth-child(2){opacity:0}
-  .header .main-navigation.toggled button.menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .header .main-navigation ul.menu{display:none}
-  .header .main-navigation.toggled ul.menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;z-index:60;padding:6px 14px 16px;background:var(--f-black);box-shadow:0 18px 30px rgba(0,0,0,.3)}
-  .header .heder-rightside{padding-left:14px;min-height:92px}
-  .header .skt-header-book-btn a{padding:11px 18px;font-size:14px}
-  .felaj-foot-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:860px){
-  .felaj-split{grid-template-columns:1fr;gap:34px;text-align:center}
-  .felaj-split .felaj-actions{justify-content:center}
-  .felaj-hero{background:linear-gradient(var(--f-cream) 66%,var(--f-peach) 66%)}
-  .felaj-hero section{padding-block:56px}
-  .felaj-cards{grid-template-columns:1fr}
-  main section{padding-block:46px}
-  .felaj-map{height:340px}
-}
-@media (max-width:560px){
-  .header .container{width:100%;padding-left:14px;box-sizing:border-box}
-  .felaj-brand{font-size:1rem;gap:8px}
-  .felaj-brand img{width:46px;height:46px}
-  .felaj-brand em{display:block}
-  .header .heder-rightside{padding:0 10px}
-  .header .skt-header-book-btn a{padding:10px 13px;font-size:13px}
-  .header .skt-header-book-btn .felaj-ico{display:none}
-  .felaj-foot-grid{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .felaj-ripple,.felaj-spark{display:none}
-}
-.inner-banner-thumb.felaj-banner h1{position:static!important;width:auto;margin:0!important;padding:0!important;text-align:center!important}
-.felaj-hero h1{text-wrap:balance}
-.felaj-brand span{text-align:left}
-/* The parent theme floats this button on tablets; keep it in line with the logo and Book button */
-@media (max-width:1100px){.header .main-navigation button.menu-toggle{position:relative!important;float:none!important;inset:auto!important;margin:0!important;flex:none}.header .main-navigation button.menu-toggle span{position:static!important;display:block!important;width:100%!important;height:2px!important;margin:0!important;inset:auto!important}}
-@media (max-width:1100px){.header .main-navigation.toggled ul.menu li a{width:fit-content;padding:14px 10px!important}.header .main-navigation.toggled ul.menu li a::after{left:10px;right:10px}}
-/* The theme turns this peach-on-white on hover, which is hard to read */
-.header .skt-header-book-btn a:hover,.header .skt-header-book-btn a:focus{background-color:var(--f-black)!important;color:#fff!important}
-
-/* Gallery: columns that keep every photo whole, so no nail is cut off */
-.felaj-gallery .wp-block-gallery.has-nested-images{display:block;columns:4;column-gap:16px;margin:30px 0 14px}
-.felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){display:block;width:100%!important;margin:0 0 16px!important;position:relative;overflow:hidden;border-radius:20px;break-inside:avoid;background:var(--f-cream);box-shadow:0 8px 22px rgba(80,35,20,.1);transition:transform .5s var(--f-spring),box-shadow .35s;animation:felaj-rise .8s var(--f-spring) both}
+/* ---------- Gallery: columns that keep every photo whole, so no nail is cut off ---------- */
+.felaj-gallery .wp-block-gallery.has-nested-images{display:block;columns:5;column-gap:12px;margin:18px 0 8px}
+.felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){display:block;width:100%!important;margin:0 0 12px!important;position:relative;overflow:hidden;border-radius:14px;break-inside:avoid;background:var(--f-cream);box-shadow:0 6px 16px rgba(80,35,20,.1);transition:transform .5s var(--f-spring),box-shadow .35s;animation:felaj-rise .8s var(--f-spring) both}
 .felaj-gallery figure.wp-block-image:nth-child(4n+2){animation-delay:.08s!important}
 .felaj-gallery figure.wp-block-image:nth-child(4n+3){animation-delay:.16s!important}
 .felaj-gallery figure.wp-block-image:nth-child(4n+4){animation-delay:.24s!important}
 .felaj-gallery figure a{display:block;cursor:zoom-in}
 .felaj-gallery .wp-block-gallery figure.wp-block-image img{display:block;width:100%!important;height:auto!important;flex:none;transition:transform .8s var(--f-ease),filter .35s}
-.felaj-gallery figure a::after{content:"+";position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--f-peach);color:var(--f-black);font-size:26px;line-height:1;opacity:0;scale:.4;rotate:-90deg;transition:opacity .3s,scale .45s var(--f-spring),rotate .45s var(--f-spring)}
-.felaj-gallery figure.wp-block-image:not(#individual-image):hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(80,35,20,.22)}
+.felaj-gallery figure a::after{content:"+";position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--f-peach);color:var(--f-black);font-size:22px;line-height:1;opacity:0;scale:.4;rotate:-90deg;transition:opacity .3s,scale .45s var(--f-spring),rotate .45s var(--f-spring)}
+.felaj-gallery figure.wp-block-image:not(#individual-image):hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(80,35,20,.22)}
 .felaj-gallery .wp-block-gallery figure.wp-block-image:hover img{transform:scale(1.07);filter:saturate(1.12)}
 .felaj-gallery figure a:hover::after,.felaj-gallery figure a:focus-visible::after{opacity:1;scale:1;rotate:0deg}
 .felaj-gallery figure.wp-block-image:not(#individual-image):active{transform:scale(.97)}
@@ -197,125 +150,159 @@ main section{padding-block:64px}
 .felaj-viewer[open]{display:grid;place-items:center}
 .felaj-viewer::backdrop{background:rgba(15,15,15,.93)}
 .felaj-viewer figure{margin:0;text-align:center}
-.felaj-viewer img{display:block;max-width:min(88vw,720px);max-height:84vh;max-height:84dvh;border-radius:18px;margin:0 auto}
+.felaj-viewer img{display:block;max-width:min(88vw,720px);max-height:84vh;max-height:84dvh;border-radius:16px;margin:0 auto}
 .felaj-viewer img.is-new{animation:felaj-pop .45s var(--f-spring)}
 @keyframes felaj-pop{from{opacity:0;scale:.9}}
-.felaj-viewer figcaption{margin-top:10px;color:#fff;font-size:.95rem}
-.felaj-viewer button{position:fixed;display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--f-black);font:400 30px/1 Poppins,sans-serif;cursor:pointer;transition:transform .4s var(--f-spring),background-color .3s}
+.felaj-viewer figcaption{margin-top:8px;color:#fff;font-size:.9rem}
+.felaj-viewer button{position:fixed;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--f-black);font:400 28px/1 Poppins,sans-serif;cursor:pointer;transition:transform .4s var(--f-spring),background-color .3s}
 .felaj-viewer button:hover{background:var(--f-peach);transform:scale(1.14)}
 .felaj-viewer button:active{transform:scale(.9)}
-.felaj-viewer .felaj-v-close{top:16px;right:16px}
-.felaj-viewer .felaj-v-prev{left:16px;top:calc(50% - 25px)}
-.felaj-viewer .felaj-v-next{right:16px;top:calc(50% - 25px)}
+.felaj-viewer .felaj-v-close{top:14px;right:14px}
+.felaj-viewer .felaj-v-prev{left:14px;top:calc(50% - 22px)}
+.felaj-viewer .felaj-v-next{right:14px;top:calc(50% - 22px)}
 body:has(.felaj-viewer[open]){overflow:hidden}
 
-@media (max-width:1100px){.felaj-gallery .wp-block-gallery.has-nested-images{columns:3}}
-@media (max-width:700px){
-  .felaj-gallery .wp-block-gallery.has-nested-images{columns:2;column-gap:10px}
-  .felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){margin-bottom:10px!important;border-radius:14px}
-  .felaj-viewer .felaj-v-prev,.felaj-viewer .felaj-v-next{top:auto;bottom:14px}
-  .felaj-viewer img{max-width:94vw;max-height:76dvh}
-}
-
-/* Light menu bar (no black) */
-.header{background:#fff;border-bottom:1px solid #f1e3dc;box-shadow:0 6px 18px rgba(80,35,20,.07)}
-.felaj-brand,.felaj-brand:hover,.felaj-brand:focus{color:var(--f-black)}
-.felaj-brand em{color:#9c5539}
-.header .main-navigation ul.menu li a{color:var(--f-ink)}
-.header .main-navigation ul.menu li a:hover,.header .main-navigation ul.menu li.current-menu-item a{color:#9c5539}
-.header .main-navigation ul.menu li a::after{background:#9c5539}
-@media (max-width:1100px){
-  .header .main-navigation button.menu-toggle{border-color:#e3cfc5}
-  .header .main-navigation button.menu-toggle span{background:var(--f-black)!important}
-  .header .main-navigation.toggled ul.menu{background:#fff!important;border-top:1px solid #f1e3dc;box-shadow:0 18px 30px rgba(80,35,20,.18)}
-}
-
-/* Booking steps */
-[hidden]{display:none!important}
-.felaj-book{max-width:860px;padding-block:36px 64px}
-.felaj-steps{display:flex;margin:0 0 28px;padding:0;list-style:none;scroll-margin-top:16px}
-.felaj-steps li{position:relative;flex:1;margin:0;padding:0;list-style:none;text-align:center;font-size:.84rem;font-weight:600;line-height:1.3;color:var(--f-soft)}
-.felaj-steps li::before{content:"";position:absolute;top:19px;right:50%;width:100%;height:3px;background:#efded6;transition:background-color .4s}
+/* ---------- Booking steps ---------- */
+.felaj-book{max-width:780px;padding-block:20px 36px}
+.felaj-steps{display:flex;margin:0 0 18px;padding:0;list-style:none;scroll-margin-top:12px}
+.felaj-steps li{position:relative;flex:1;margin:0;padding:0;list-style:none;text-align:center;font-size:.78rem;font-weight:600;line-height:1.3;color:var(--f-soft)}
+.felaj-steps li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:3px;background:#efded6;transition:background-color .4s}
 .felaj-steps li:first-child::before{display:none}
-.felaj-steps li span{position:relative;display:grid;place-items:center;box-sizing:border-box;width:40px;height:40px;margin:0 auto 8px;border:2px solid #efded6;border-radius:50%;background:#fff;font-size:.95rem;transition:transform .45s var(--f-spring),background-color .3s,border-color .3s}
+.felaj-steps li span{position:relative;z-index:1;display:grid;place-items:center;box-sizing:border-box;width:32px;height:32px;margin:0 auto 5px;border:2px solid #efded6;border-radius:50%;background:#fff;font-size:.82rem;transition:transform .45s var(--f-spring),background-color .3s,border-color .3s}
 .felaj-steps li.is-done::before,.felaj-steps li[aria-current]::before{background:var(--f-peach)}
 .felaj-steps li.is-done span{background:var(--f-peach);border-color:var(--f-peach);color:var(--f-black)}
 .felaj-steps li[aria-current]{color:var(--f-black)}
 .felaj-steps li[aria-current] span{background:var(--f-black);border-color:var(--f-black);color:#fff;transform:scale(1.14)}
-.felaj-panel{padding:clamp(20px,4vw,40px);background:#fff;border:1px solid #f1e3dc;border-radius:26px;box-shadow:0 18px 44px rgba(80,35,20,.1)}
+.felaj-panel{padding:clamp(16px,3vw,28px);background:#fff;border:1px solid #f1e3dc;border-radius:20px;box-shadow:0 14px 34px rgba(80,35,20,.1)}
 .felaj-step{animation:felaj-rise .45s var(--f-ease)}
-.felaj-step h2{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:6px}
+.felaj-step h2{font-size:clamp(1.25rem,3vw,1.55rem);margin-bottom:4px}
 .felaj-step h2:focus{outline:none}
-.felaj-step>p{margin:0 0 20px}
-.felaj-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.felaj-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:22px 14px;border:2px solid #f1e3dc;border-radius:20px;text-align:center;cursor:pointer;transition:transform .45s var(--f-spring),border-color .25s,background-color .25s,box-shadow .3s}
-.felaj-choice input{position:absolute;top:12px;right:12px;width:20px;height:20px;margin:0;accent-color:var(--f-rose)}
-.felaj-choice .felaj-badge{width:56px;height:56px;margin:0 0 4px;font-size:1.3rem}
-.felaj-choice small{font-size:.85rem;line-height:1.4;color:var(--f-soft)}
-.felaj-choice:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(80,35,20,.14)}
+.felaj-step>p{margin:0 0 12px}
+.felaj-step h2+.felaj-field{margin-top:12px}
+.felaj-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.felaj-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:14px 10px;border:2px solid #f1e3dc;border-radius:16px;text-align:center;font-size:.93rem;cursor:pointer;transition:transform .45s var(--f-spring),border-color .25s,background-color .25s,box-shadow .3s}
+.felaj-choice input{position:absolute;top:8px;right:8px;width:18px;height:18px;margin:0;accent-color:var(--f-rose)}
+.felaj-choice .felaj-badge{width:42px;height:42px;margin:0 0 4px;font-size:1rem}
+.felaj-choice small{font-size:.8rem;line-height:1.35;color:var(--f-soft)}
+.felaj-choice:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(80,35,20,.14)}
 .felaj-choice:active{transform:scale(.96)}
 .felaj-choice:focus-within{outline:3px solid var(--f-rose);outline-offset:2px}
 .felaj-choice:has(input:checked){border-color:var(--f-rose);background:var(--f-cream);animation:felaj-pop .4s var(--f-spring)}
 .felaj-choice:has(input:checked) .felaj-badge{background:var(--f-peach);color:var(--f-black);transform:rotate(360deg)}
-.felaj-field{display:block;margin:0 0 18px}
-.felaj-field>span,.felaj-step>.felaj-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:700;color:var(--f-ink)}
-.felaj-book .felaj-field input{box-sizing:border-box;width:100%;min-height:54px;margin:0;padding:12px 18px;border:2px solid #f1e3dc;border-radius:16px;background:#fff;font:inherit;color:var(--f-ink);transition:border-color .25s,box-shadow .25s}
+.felaj-field{display:block;margin:0 0 12px}
+.felaj-field>span,.felaj-step>.felaj-label{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:700;color:var(--f-ink)}
+.felaj-book .felaj-field input{box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:9px 14px;border:2px solid #f1e3dc;border-radius:12px;background:#fff;font-family:inherit;font-size:16px;color:var(--f-ink);transition:border-color .25s,box-shadow .25s}
 .felaj-book .felaj-field input:focus{border-color:var(--f-rose);box-shadow:0 0 0 4px rgba(225,151,118,.3);outline:none}
-.felaj-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.felaj-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .felaj-slots label{position:relative;margin:0;cursor:pointer}
 .felaj-slots input{position:absolute;opacity:0;pointer-events:none}
-.felaj-slots span{display:block;padding:10px 4px;border:2px solid #f1e3dc;border-radius:99px;text-align:center;font-size:.92rem;font-weight:600;transition:transform .4s var(--f-spring),border-color .2s,background-color .2s,color .2s}
+.felaj-slots span{display:block;padding:8px 2px;border:2px solid #f1e3dc;border-radius:99px;text-align:center;font-size:.85rem;font-weight:600;white-space:nowrap;transition:transform .4s var(--f-spring),border-color .2s,background-color .2s,color .2s}
 .felaj-slots label:hover span{transform:translateY(-3px);border-color:var(--f-peach)}
 .felaj-slots label:active span{transform:scale(.93)}
 .felaj-slots input:checked+span{background:var(--f-black);border-color:var(--f-black);color:#fff;animation:felaj-pop .4s var(--f-spring)}
 .felaj-slots input:focus-visible+span{outline:3px solid var(--f-rose);outline-offset:2px}
 .felaj-slot-hint:empty{display:none}
-.felaj-review{margin:16px 0 22px}
-.felaj-review>div{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1e3dc}
+.felaj-review{margin:10px 0 14px}
+.felaj-review>div{display:grid;grid-template-columns:80px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f1e3dc;font-size:.93rem}
 .felaj-review dt{color:var(--f-soft)}
 .felaj-review dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.felaj-book .felaj-review button{margin:0;padding:4px 6px;border:0;background:none;box-shadow:none;font:inherit;font-weight:600;color:#9c5539;text-decoration:underline;cursor:pointer}
-.felaj-agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.felaj-agree input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--f-rose)}
-.felaj-agree a,.felaj-hint a{color:#9c5539;text-decoration:underline}
-.felaj-book .felaj-error{margin:14px 0 0;font-weight:700;color:#a3122f}
+.felaj-book .felaj-review button{margin:0;padding:4px 6px;border:0;background:none;box-shadow:none;font:inherit;font-weight:600;color:var(--f-rose-deep);text-decoration:underline;cursor:pointer}
+.felaj-agree{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;cursor:pointer}
+.felaj-agree input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--f-rose)}
+.felaj-agree a,.felaj-hint a{color:var(--f-rose-deep);text-decoration:underline}
+.felaj-book .felaj-error{margin:10px 0 0;font-weight:700;color:#a3122f}
 .felaj-error:empty{display:none}
-.felaj-form-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:26px}
+.felaj-form-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px}
 .felaj-form-nav [data-next],.felaj-form-nav [data-confirm]{margin-left:auto}
-.felaj-book button.felaj-btn{font-family:inherit;font-size:1rem}
+.felaj-book button.felaj-btn{font-family:inherit;font-size:.93rem}
 .felaj-done{text-align:center}
 .felaj-done .felaj-actions{justify-content:center}
-.felaj-tick{display:grid;place-items:center;width:86px;height:86px;margin:0 auto 18px;border-radius:50%;background:var(--f-peach);color:var(--f-black);font-size:2.6rem;animation:felaj-pop .6s var(--f-spring)}
+.felaj-tick{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:var(--f-peach);color:var(--f-black);font-size:1.8rem;animation:felaj-pop .6s var(--f-spring)}
 
-/* WhatsApp buttons (a darker green, so the white words are readable) */
+/* ---------- WhatsApp buttons (a darker green, so the white words are readable) ---------- */
 .felaj-btn.felaj-btn-wa{background:#0f7a43;border-color:#0f7a43;color:#fff}
 .felaj-btn.felaj-btn-wa:hover{background:#0a5a31;border-color:#0a5a31;color:#fff}
-.felaj-wa{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;background:#0f7a43;color:#fff;font-weight:700;box-shadow:0 12px 28px rgba(15,122,67,.4);transition:transform .45s var(--f-spring),background-color .3s}
+/* The corner button is just the icon, so it does not cover the page */
+.felaj-wa{position:fixed;right:14px;bottom:14px;z-index:40;display:inline-flex;padding:14px;border-radius:99px;background:#0f7a43;color:#fff;box-shadow:0 10px 24px rgba(15,122,67,.4);transition:transform .45s var(--f-spring),background-color .3s}
+.felaj-wa span{display:none}
 .felaj-wa:hover,.felaj-wa:focus{color:#fff;background:#0a5a31;transform:translateY(-5px) scale(1.06)}
 .felaj-wa:active{transform:scale(.93)}
 .felaj-wa::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #0f7a43;pointer-events:none;animation:felaj-ring 2.4s ease-out infinite}
 @keyframes felaj-ring{to{transform:scale(1.3);opacity:0}}
-.felaj-wa .felaj-ico{font-size:1.6rem}
+.felaj-wa .felaj-ico{font-size:1.45rem}
 .felaj-wa:hover .felaj-ico{animation:felaj-wiggle .7s ease}
 
-@media (max-width:640px){
-  .felaj-wa{right:14px;bottom:14px;padding:16px}
-  .felaj-wa span{display:none}
-  .felaj-choices{grid-template-columns:1fr 1fr;gap:10px}
-  .felaj-choice{padding:18px 8px}
-  .felaj-steps li{font-size:.68rem}
-  .felaj-steps li span{width:34px;height:34px}
-  .felaj-steps li::before{top:16px}
-  .felaj-review>div{grid-template-columns:62px 1fr auto;gap:8px}
-  .felaj-form-nav .felaj-btn{padding:13px 20px}
-  .felaj-legal-bar{padding-bottom:88px}
+/* ---------- Smaller screens ---------- */
+@media (max-width:1100px){
+  .felaj-gallery .wp-block-gallery.has-nested-images{columns:4}
 }
-/* The theme paints logo text white, so set it here too; keep step circles above the joining line */
-.header .logo .felaj-brand span{color:var(--f-black)}
-.header .logo .felaj-brand span em{color:#9c5539}
-.felaj-steps li span{z-index:1}
-.felaj-step h2+.felaj-field{margin-top:18px}
-main h2{text-wrap:balance}
-/* Corner button is just the icon, so it does not cover the page; the labelled one sits with the other buttons */
-.felaj-wa{padding:17px}
-.felaj-wa span{display:none}
+/* Below this width the menu takes its own row under the logo, still spelled out */
+@media (max-width:900px){
+  .header .container{width:100%;min-height:0;padding:0 12px}
+  .header .logo,body.wp-custom-logo .header .logo{order:1;padding:8px 0}
+  .header .heder-rightside{order:2}
+  .header #navigation{order:3;width:100%;flex:0 0 100%;border-top:1px solid #f4e8e2}
+  .header .main-navigation{width:100%}
+  .header .main-navigation ul.menu{position:static!important;justify-content:space-around;width:100%!important;max-height:none!important;box-shadow:none;visibility:visible;opacity:1}
+  .header .main-navigation ul.menu li a{gap:5px;padding:9px 4px!important;font-size:13.5px}
+  .header .main-navigation ul.menu li a::after{left:4px;right:4px;bottom:3px}
+  .felaj-foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .felaj-split{grid-template-columns:1fr;gap:18px;text-align:center}
+  .felaj-split .felaj-actions{justify-content:center}
+  .felaj-logo-big img{width:min(200px,60%)}
+  .felaj-hero{background:linear-gradient(var(--f-cream) 68%,var(--f-peach) 68%)}
+  .felaj-hero section{padding-block:26px}
+  .felaj-cards{grid-template-columns:1fr;gap:12px}
+  main section{padding-block:28px}
+  .felaj-map{height:260px}
+  .felaj-soon{padding-block:28px}
+}
+@media (max-width:700px){
+  .felaj-gallery .wp-block-gallery.has-nested-images{columns:3;column-gap:8px}
+  .felaj-gallery .wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image){margin-bottom:8px!important;border-radius:10px}
+  .felaj-viewer .felaj-v-prev,.felaj-viewer .felaj-v-next{top:auto;bottom:14px}
+  .felaj-viewer img{max-width:94vw;max-height:76dvh}
+}
+@media (max-width:640px){
+  .felaj-choices{grid-template-columns:1fr 1fr;gap:8px}
+  .felaj-choice{padding:12px 6px}
+  .felaj-steps li{font-size:.68rem}
+  .felaj-review>div{grid-template-columns:60px 1fr auto;gap:8px}
+  .felaj-form-nav .felaj-btn{padding:11px 18px}
+  /* Footer in two columns, with the salon's name across the top */
+  .felaj-foot-grid{gap:16px 14px;padding-block:22px 18px}
+  .felaj-foot-grid>div:first-child,.felaj-foot-grid>div:last-child{grid-column:1/-1}
+  .felaj-foot-grid>div:last-child .felaj-phone{display:inline-flex;margin-right:16px}
+  .felaj-legal-bar{padding-bottom:76px}
+}
+@media (max-width:420px){
+  .header .container{padding:0 10px;column-gap:8px}
+  .felaj-brand{gap:7px;font-size:1rem}
+  .felaj-brand img{width:40px;height:40px}
+  .header .skt-header-book-btn a{padding:9px 13px;font-size:13px}
+  .header .skt-header-book-btn .felaj-ico{display:none}
+  .header .main-navigation ul.menu li a{gap:4px;font-size:12.5px}
+  .header .main-navigation ul.menu li a .felaj-ico{width:14px;height:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .felaj-ripple,.felaj-spark{display:none}
+}
+
+/* The parent theme adds its own gaps (with !important on the logo); these take them back */
+body.wp-custom-logo .header .logo,body .header .logo{padding:0!important}
+#content_navigator p{margin-bottom:8px}
+#content_navigator .felaj-kicker{margin:0 0 4px}
+#content_navigator .felaj-slot-hint,#content_navigator .felaj-step>p{margin-bottom:10px}
+.inner-banner-thumb.felaj-banner{margin:0}
+@media (max-width:900px){body.wp-custom-logo .header .logo,body .header .logo{padding:8px 0!important}}
+/* Very small phones: keep all four menu words on one line */
+@media (max-width:360px){
+  .header .main-navigation ul.menu{gap:0}
+  .header .main-navigation ul.menu li a{gap:3px;padding:9px 1px!important;font-size:12px}
+  .header .main-navigation ul.menu li a .felaj-ico{width:12px;height:12px}
+  .header .main-navigation ul.menu li a::after{left:1px;right:1px}
+}
