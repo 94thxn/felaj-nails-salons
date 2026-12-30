@@ -329,3 +329,5 @@ body.wp-custom-logo .header .logo,body .header .logo{padding:0!important}
   .felaj-choices{grid-template-columns:1fr;gap:6px}
 }
 #content_navigator .felaj-form-nav .felaj-error{flex:0 0 100%;margin:0}
+/* Phones: the chosen services get the full width on the review step */
+@media (max-width:640px){.felaj-review>div:first-child{grid-template-columns:1fr auto}.felaj-review>div:first-child dd[data-show]{grid-row:2;grid-column:1/-1}.felaj-review>div:first-child dd:last-child{grid-row:1;grid-column:2}}
