@@ -262,36 +262,3 @@ if (!calm) {
     }
   });
 }
-
-// Home slideshow: the photos play by themselves and each one arrives with its own effect.
-const show = document.querySelector('.felaj-show');
-if (show) {
-  const slides = [...show.querySelectorAll('.felaj-slide')];
-  const lines = [...document.querySelectorAll('.felaj-word')];
-  let at = 0;
-  let turn = 0;
-  const go = async (n) => {
-    // Have the photo ready before it starts to appear.
-    await slides[n].querySelector('img').decode().catch(() => {});
-    const old = slides[at];
-    const fx = turn++ % 2 ? 'fx-2' : 'fx-0';
-    slides.forEach((s) => s.classList.remove('is-on', 'is-leaving', 'fx-0', 'fx-1', 'fx-2'));
-    old.classList.add('is-leaving');
-    slides[n].classList.add('is-on', fx);
-    lines.forEach((line, i) => {
-      line.classList.toggle('is-on', i === n);
-      line.setAttribute('aria-hidden', i === n ? 'false' : 'true');
-    });
-    // Restart the streak of light and the sparkles.
-    show.classList.remove('is-changing');
-    show.classList.toggle('felaj-back', fx === 'fx-2');
-    void show.offsetWidth;
-    show.classList.add('is-changing');
-    at = n;
-  };
-  const next = () => setTimeout(async () => {
-    if (!document.hidden) await go((at + 1) % slides.length);
-    next();
-  }, 4200);
-  if (slides.length > 1) next();
-}
