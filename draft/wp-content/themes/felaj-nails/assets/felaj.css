@@ -482,3 +482,7 @@ h2.rv.rv-in::after{animation:felaj-draw .8s .35s var(--f-ease) backwards}
 @media (max-width:640px){.felaj-foot-links{gap:0 8px;font-size:.76rem}.felaj-foot-links .felaj-link{gap:3px}}
 /* Short phones: a shallower photo, so the Book button clears the WhatsApp circle */
 @media (max-width:860px) and (max-height:650px){.felaj-show{width:min(100%,40svh);aspect-ratio:1.2}}
+/* Phones: the photo runs from edge to edge, so nothing boxes it in */
+@media (max-width:640px){.felaj-show{width:100%;aspect-ratio:auto;height:min(96vw,50svh);-webkit-mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.5) 8%,#000 18%);mask-image:linear-gradient(0deg,transparent 0,rgba(0,0,0,.5) 8%,#000 18%);-webkit-mask-composite:source-over;mask-composite:add}}
+@media (max-width:640px) and (max-height:650px){.felaj-show{width:100%;aspect-ratio:auto;height:42svh}}
+@media (max-width:640px){.felaj-slide:nth-child(3) img.felaj-shot,.felaj-slide:nth-child(5) img.felaj-shot{object-position:50% 47%!important}}
