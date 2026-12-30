@@ -397,3 +397,9 @@ h2.rv.rv-in::after{animation:felaj-draw .8s .35s var(--f-ease) backwards}
   .rv{opacity:1}
   .felaj-progress,.felaj-twinkle{display:none}
 }
+/* Phones: the words fill the width, so the drifting stars stay on the very edges */
+@media (max-width:640px){
+  .felaj-twinkle{width:9px!important;height:9px!important}
+  .felaj-twinkle:nth-of-type(odd){left:1%!important}
+  .felaj-twinkle:nth-of-type(even){left:95%!important}
+}
